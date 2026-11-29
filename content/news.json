@@ -1,6 +1,14 @@
 [
  {
   "date": "2026",
+  "image": "ieee-senior-member-gold-plaque-losq.jpg",
+  "text": {
+   "en": "I was promoted to <b>Senior Member of IEEE</b>!",
+   "pt": "Fui promovido a <b>Membro Senior do IEEE</b>!"
+  }
+ },
+ {
+  "date": "2026",
   "image": "bolsa-ic.jpg",
   "text": {
    "en": "Results of the UFJF undergraduate research scholarship selection (BIC/PIBIC 2026/2027) are available <a href=\"https://drive.google.com/file/d/1KiBHRPnwt4pt_Kpit_53IE6f_ohQCsIo/view\">here</a> (in Portuguese).",
