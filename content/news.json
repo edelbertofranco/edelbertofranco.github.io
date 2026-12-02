@@ -1,6 +1,14 @@
 [
  {
   "date": "2026",
+  "image": "images-pgwd.jpg",
+  "text": {
+   "en": "Appointed <a href=\"https://cigre.org.br/ce-d2-sistemas-de-informacao-e-telecomunicacao-para-sistemas-eletricos/\" target=_blank>Scientific Advisor for the CIGRE Brazil CE-D2 Working Group</a>, focusing on information systems, cybersecurity, and telecommunications applied to the power sector.",
+   "pt": "Nomeado <a href=\"https://cigre.org.br/ce-d2-sistemas-de-informacao-e-telecomunicacao-para-sistemas-eletricos/\" target=_blank>Assessor Científico do Grupo de Trabalho CE-D2 da CIGRE Brasil</a>, focado em sistemas de informação, cibersegurança e telecomunicações aplicados ao setor elétrico."
+  }
+ },
+ {
+  "date": "2026",
   "image": "ieee-senior-member-gold-plaque-losq.jpg",
   "text": {
    "en": "I was promoted to <b>Senior Member of IEEE</b>!",
