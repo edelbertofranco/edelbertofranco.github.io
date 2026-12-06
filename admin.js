@@ -46,7 +46,7 @@
       schema: OBJ({
         name: T('Nome'), photo: IMG('Foto', 'images'), role: BIT('Cargo (HTML)'), email: T('E-mail'),
         about: BIT('Sobre (HTML, parágrafos com <p>)', { rows: 8 }), prospective: BIT('Interessados em orientação (HTML)'),
-        links: ARR(OBJ({ label: T('Rótulo'), url: T('URL') }, { row: true }), { label: 'Links do cabeçalho', summary: x => [x.label, x.url], blank: () => ({ label: '', url: '' }) }),
+        links: ARR(OBJ({ label: T('Rótulo'), url: T('URL'), icon: SEL('Logotipo', [['', '(automático pelo rótulo)'], ['lattes', 'Lattes'], ['google scholar', 'Google Scholar'], ['orcid', 'ORCID'], ['dblp', 'DBLP'], ['linkedin', 'LinkedIn'], ['github', 'GitHub'], ['email', 'E-mail'], ['none', 'Sem logotipo']], {}) }, { row: true }), { label: 'Links do cabeçalho', summary: x => [x.label, x.url], blank: () => ({ label: '', url: '' }) }),
         selected: ARR({ type: 'pubref', label: 'Publicação' }, { label: 'Publicações selecionadas (página inicial)', compact: true, blank: () => '' }),
         collaborations: OBJ({ international: BIT('Internacionais (HTML)'), national: BIT('Nacionais (HTML)'), summary: BIT('Resumo para a página PQ (HTML)') }, { label: 'Colaborações' }),
         software: BIT('Registro de software (HTML)'), updated: BI('Data de atualização (rodapé)') }) },
