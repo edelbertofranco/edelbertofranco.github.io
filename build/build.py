@@ -30,6 +30,35 @@ PROJ_BY_TITLE = {x['title']: x for x in PROJECTS}
 PUB_BY_ID = {p['id']: p for p in PUBS}
 SCH = METRICS['scholar']
 
+# Logotipos dos links do perfil (images/brands). Cor oficial de cada marca; None = cor do texto (claro/escuro).
+BRANDS = {'lattes': ('lattes.png', None), 'google scholar': ('googlescholar.svg', '#4285F4'), 'scholar': ('googlescholar.svg', '#4285F4'),
+          'orcid': ('orcid.svg', '#A6CE39'), 'dblp': ('dblp.svg', '#004F9F'), 'linkedin': ('linkedin.svg', '#0A66C2'),
+          'github': ('github.svg', None), 'e-mail': ('email.svg', None), 'email': ('email.svg', None)}
+
+
+def brand_icon(link):
+    if link.get('icon') == 'none':
+        return ''
+    key = (link.get('icon') or link.get('label') or '').strip().lower()
+    if key not in BRANDS and str(link.get('url', '')).startswith('mailto:'):
+        key = 'email'
+    if key not in BRANDS:
+        return ''
+    fname, color = BRANDS[key]
+    path = os.path.join(ROOT, 'images', 'brands', fname)
+    if not os.path.isfile(path):
+        return ''
+    if fname.endswith('.png'):
+        rel = ('../' if link.get('_pt') else '') + 'images/brands/' + fname
+        return f'<img class="brand" src="{rel}" alt="" width="18" height="18">'
+    with open(path, encoding='utf-8') as f:
+        svg = f.read().strip()
+    svg = svg.replace('<svg ', f'<svg class="brand" width="18" height="18" aria-hidden="true" fill="{color or "currentColor"}" ', 1)
+    svg = svg.replace(' role="img"', '', 1)
+    import re
+    return re.sub(r'<title>.*?</title>', '', svg)
+
+
 NAV = [("index.html", "Home", "Início"), ("research.html", "Research", "Pesquisa"), ("publications.html", "Publications", "Publicações"),
        ("team.html", "Team", "Equipe"), ("teaching.html", "Teaching", "Ensino"), ("temas.html", "Thesis topics", "Temas"),
        ("pq.html", "CNPq PQ", "Indicadores PQ")]
@@ -147,7 +176,7 @@ def build(L):
         with open(path, 'w', encoding='utf-8') as f:
             f.write(doc)
 
-    LINKS = '<ul class="links">' + ''.join(f'<li><a href="{E(l["url"])}">{E(l["label"])}</a></li>' for l in PROFILE['links']) + '</ul>'
+    LINKS = '<ul class="links">' + ''.join(f'<li><a href="{E(l["url"])}">{brand_icon(dict(l, _pt=pt))}{E(l["label"])}</a></li>' for l in PROFILE['links']) + '</ul>'
     areas_html = ''.join(f'<div class="area"><img src="{R}images/{E(a["image"])}" alt="" width="96" height="96"><h3>{E(b(a["title"]))}</h3><p>{E(b(a["text"]))}</p></div>' for a in LINES['areas'])
 
     def pub_li(p, note=''):
