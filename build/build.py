@@ -194,32 +194,13 @@ def build(L):
     big_html = ''.join(f'<div class="bigline"><img src="{R}images/{E(x["image"])}" alt="" width="88" height="88"><div><h3>{E(b(x["title"]))}</h3><p>{E(b(x["text"]))}</p>'
                        f'<ul class="tags small">{"".join(f"<li>{E(b(g))}</li>" for g in x.get("tags", []))}</ul></div></div>' for x in LINES['big'])
 
-    # Cartao de chamada para a pagina PQ: metricas do quinquenio calculadas no build
-    Q0 = NOW - 5
-    q_pubs = [p for p in PUBS if Q0 <= p['year'] <= NOW]
-    q_count = lambda *ty: sum(1 for p in q_pubs if p['type'] in ty)
-    q_msc = sum(1 for x in SUP['msc_done'] if Q0 <= (x.get('year') or 0) <= NOW)
-    q_boards = sum(1 for x in BOARDS['items'] if x.get('level') in ('M', 'D') and Q0 <= (x.get('year') or 0) <= NOW)
-    q_proj = sum(1 for x in PROJECTS if x['role'] == 'Coordenador' and (x.get('end') or NOW) >= Q0 and (x.get('start') or 0) <= NOW)
-    q_stats = [(q_count('J', 'CI'), t("international papers", "artigos internacionais"), t("journals and international conferences", "periódicos e conferências internacionais")),
-               (q_count('J'), t("journal articles", "artigos em periódicos"), ''),
-               (q_msc, t("M.Sc. completed", "mestrados concluídos"), t("as main advisor", "como orientador principal")),
-               (q_boards, t("graduate examination boards", "bancas de pós-graduação"), t("M.Sc. and Ph.D.", "mestrado e doutorado")),
-               (q_proj, t("projects coordinated", "projetos coordenados"), ''),
-               (SCH['since'], t("citations since", "citações desde") + f' {Q0}', f"Google Scholar · h = {SCH['h']}")]
-    q_tiles = ''.join(f'<div class="cta-stat"><span class="n">{v}</span><span class="k">{E(k)}</span>' + (f'<span class="s">{E(sub)}</span>' if sub else '') + '</div>' for v, k, sub in q_stats)
+    # Cartao de chamada para a pagina PQ (somente link, sem numeros)
     GO_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-6"/><path d="M15 7h5v5"/></svg>'
-    CTA = f"""<a class="cta" href="pq.html" aria-label="{t('CNPq PQ five-year metrics: view indicators', 'Métricas do quinquênio PQ do CNPq: ver indicadores')}">
-  <span class="cta-head">
-    <span class="cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></span>
-    <span class="cta-title"><strong>{t("CNPq PQ five-year metrics", "Métricas do Quinquênio PQ do CNPq")}</strong>
-    <span class="cta-period">{Q0}–{NOW} · {t("CA-CC criteria, 2026 call", "critérios do CA-CC, chamada 2026")}</span></span>
-  </span>
-  <span class="cta-stats">{q_tiles}</span>
-  <span class="cta-foot">
-    <span class="cta-sub">{t("Publications, supervision, examination boards, recognition and projects over the last 5 and 10 years.", "Produção, orientações, bancas, reconhecimento e projetos dos últimos 5 e 10 anos.")}</span>
-    <span class="cta-go">{t("View indicators", "Ver indicadores")} {GO_ICON}</span>
-  </span>
+    CTA = f"""<a class="cta" href="pq.html">
+  <span class="cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></span>
+  <span class="cta-title"><strong>{t("CNPq PQ five-year metrics", "Métricas do Quinquênio PQ do CNPq")}</strong>
+  <span class="cta-sub">{t("Publications, supervision, examination boards, recognition and projects over the last 5 and 10 years.", "Produção, orientações, bancas, reconhecimento e projetos dos últimos 5 e 10 anos.")}</span></span>
+  <span class="cta-go">{t("View indicators", "Ver indicadores")} {GO_ICON}</span>
 </a>"""
 
     # ---------------------------------------------------------- HOME
