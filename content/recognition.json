@@ -22,8 +22,17 @@
   "end": 2024,
   "category": "Organização",
   "text": {
-   "en": "Chair, IEEE ISCC DistInSys; Chair, WGID/SBSeg",
-   "pt": "Chair, IEEE ISCC DistInSys; Chair, WGID/SBSeg"
+   "en": "Chair, IEEE ISCC DistInSys",
+   "pt": "Chair, IEEE ISCC DistInSys"
+  }
+ },
+ {
+  "start": 2024,
+  "end": 2024,
+  "category": "Organização",
+  "text": {
+   "en": "Chair, WGID (Workshop on Digital Identity Management), SBSeg 2024",
+   "pt": "Coordenador do WGID (Workshop de Gestão de Identidades Digitais), SBSeg 2024"
   }
  },
  {
@@ -58,8 +67,17 @@
   "end": 2018,
   "category": "Organização",
   "text": {
-   "en": "Chair, VIII WGID/SBSeg; Hackathon JF Inteligente and Hackathon UFJF+",
-   "pt": "Coordenador, VIII WGID/SBSeg; Hackathon JF Inteligente e Hackathon UFJF+"
+   "en": "Chair, VIII WGID (Workshop on Digital Identity Management), SBSeg 2018",
+   "pt": "Coordenador do VIII WGID (Workshop de Gestão de Identidades Digitais), SBSeg 2018"
+  }
+ },
+ {
+  "start": 2018,
+  "end": 2018,
+  "category": "Organização",
+  "text": {
+   "en": "Hackathon JF Inteligente and Hackathon UFJF+",
+   "pt": "Hackathon JF Inteligente e Hackathon UFJF+"
   }
  },
  {
@@ -72,7 +90,7 @@
   }
  },
  {
-  "start": 2015,
+  "start": 2023,
   "end": null,
   "category": "Comitês de programa",
   "text": {
@@ -117,7 +135,7 @@
   }
  },
  {
-  "start": 2015,
+  "start": 2010,
   "end": null,
   "category": "Sociedades e comitês",
   "text": {
