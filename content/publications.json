@@ -417,6 +417,35 @@
   "award": null
  },
  {
+  "id": "p107",
+  "year": 2026,
+  "type": "CI",
+  "title": "A Decentralized Fog-NWDAF Architecture for Mirai Attack Detection in 5G IoT Networks",
+  "authors": "M. Zancanella, E. F. Silva, A. M. S. Junior, L. L. Oliveira, R. M. Peixoto, A. A. M. Medeiros, M. R. P. Silva, F. H. Costa Neto, V. A. Sousa Junior, A. Venancio Neto",
+  "venue": "29th International Symposium on Wireless Personal Multimedia Communications (IEEE WPMC), Natal, RN",
+  "doi": "",
+  "students": [
+   "M. Zancanella",
+   "R. M. Peixoto"
+  ],
+  "first": false,
+  "single": false,
+  "award": null
+ },
+ {
+  "id": "p108",
+  "year": 2026,
+  "type": "CI",
+  "title": "Spatial Consistency Analysis of 3GPP TR 38.901 LoS Modeling in Indoor Office Environments",
+  "authors": "M. Muniz, R. Silva, L. L. Oliveira, A. A. M. Medeiros, E. F. Silva, M. R. P. Silva, F. H. Costa Neto, D. Vieira, A. Venancio Neto, V. A. Sousa Junior",
+  "venue": "29th International Symposium on Wireless Personal Multimedia Communications (IEEE WPMC), Natal, RN",
+  "doi": "",
+  "students": [],
+  "first": false,
+  "single": false,
+  "award": null
+ },
+ {
   "id": "p31",
   "year": 2025,
   "type": "CI",
